@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喵述“六地” - 红色主题卡牌库</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标（统一使用4.7.0，与2.html保持一致） -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Tailwind自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        redArmy: '#e63946', // 匹配原有红色主题色
+                        cardBg: '#1a1a2e',
+                        mainBg: '#24243e',
+                    },
+                    fontFamily: {
+                        game: ["Microsoft YaHei", "SimHei", "sans-serif"],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* 保留原有核心样式 + 整合Tailwind */
+            .custom-scroll::-webkit-scrollbar {
+                height: 6px;
+            }
+            .custom-scroll::-webkit-scrollbar-thumb {
+                @apply bg-gray-400 rounded-full;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .bg-gradient-header {
+                background: linear-gradient(135deg, #161629 0%, #2c2c54 100%);
+            }
+            .bg-gradient-nav {
+                background: linear-gradient(90deg, #1a1a38 0%, #2e2e54 100%);
+            }
+        }
+    </style>
+    <style>
+        /* 保留原有非Tailwind核心样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            background: url("https://picsum.photos/seed/cardbg/1920/1080") repeat fixed;
+            background-color: #1a1a2e;
+        }
+
+        /* 导航链接hover下划线效果（保留原有交互） */
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #e63946 0%, #ff9e9e 100%);
+            transition: width 0.3s;
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-cardBg text-gray-100 min-h-screen">
+    <div class="container mx-auto max-w-7xl bg-mainBg shadow-2xl rounded-lg overflow-hidden">
+        <!-- 头部栏位（与2.html格式统一） -->
+        <header class="bg-gray-900 text-white sticky top-0 z-50">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-redArmy to-[#ff7b7b] flex items-center justify-center shadow-lg">
+                        <i class="fa fa-gamepad text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-bold">喵述“六地”</h1>
+                        <p class="text-xs text-gray-300">红色主题卡牌游戏库</p>
+                    </div>
+                </div>
+                <!-- 桌面端导航 -->
+                <nav class="hidden md:flex gap-6">
+                    <a href="index.html" class="hover:text-redArmy transition-colors relative py-1">首页</a>
+                    <a href="2.html" class="hover:text-redArmy transition-colors relative py-1">卡牌库</a>
+                    <a href="#deck" class="hover:text-redArmy transition-colors relative py-1">卡组阵营</a>
+                    <a href="#about" class="hover:text-redArmy transition-colors relative py-1">关于我们</a>
+                </nav>
+                <!-- 移动端汉堡按钮 -->
+                <button class="md:hidden text-xl"><i class="fa fa-bars"></i></button>
+            </div>
+        </header>
+        
+        <div class="main-content p-7 md:p-8">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- 左侧边栏 -->
+                <aside class="w-full lg:w-[22%]">
+                    <h2 class="text-lg font-bold mb-5 pb-2 border-b-3 border-redArmy text-white text-shadow flex items-center">
+                        <i class="fa fa-square-o mr-2"></i> 卡牌元素
+                    </h2>
+                    <ul class="bg-gradient-to-b from-[#2c2c54] to-[#1e1e3f] p-5 rounded-lg border border-[#414168] shadow-lg">
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 史诗卡牌
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 事件卡牌
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 行动卡牌
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 敌军标记
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 友军标记
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 物资标记
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 工厂标记
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 玩家标记
+                            </a>
+                        </li>
+                        
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 事件阶段
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 行动阶段
+                            </a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] transition-all hover:scale-103 hover:pl-2">
+                            <a href="#" class="text-[#d1d1e9] text-sm flex items-center hover:text-[#ff9e9e] transition-colors">
+                                <i class="fa fa-bookmark-o mr-2 text-redArmy text-xs"></i> 休整阶段
+                            </a>
+                        </li>
+                        
+                    </ul>
+                </aside>
+                
+                <!-- 主内容区 -->
+                <main class="w-full lg:w-[56%] px-0 lg:px-6">
+                    <img src="png/map.png" class="w-full h-auto rounded-lg mb-5 shadow-xl border-2 border-[#414168] transition-all hover:scale-102 hover:shadow-2xl" alt="卡牌游戏版图">
+                    
+                    <div class="bg-gradient-to-b from-[#2c2c54] to-[#1e1e3f] p-5 rounded-lg border border-[#414168] shadow-lg text-sm md:text-base leading-8 text-[#f1faee]">
+                        <p class="text-indent-8">1，基本信息：游戏人数2-4人；年龄14岁+；游戏时长60—90分钟。</p>
+                        <p class="text-indent-8">2，游戏概览：游戏中，玩家们扮演猫咪角色人物重新体验发生在辽沈大地上发生的红色故事。在不同的历史阶段，完成不同的历史任务。在模拟的地图版图中进行与敌人战斗，开展建设等行动，重现历史上辽沈大地上发生的壮丽史诗。游戏中，玩家的行动将为其赢得胜利点数。当游戏结束时，胜利点数最高的玩家获胜。</p>
+                        <p class="text-indent-8">3，核心机制：行动选取；区域控制；卡牌组合；资源管理。</p>
+                    </div>
+                    
+                    <img src="png/66.png" class="w-full h-auto rounded-lg mt-5 shadow-xl border-2 border-[#414168] transition-all hover:scale-102 hover:shadow-2xl" alt="卡牌游戏场景">
+                </main>
+                
+                <!-- 右侧边栏 -->
+                <aside class="w-full lg:w-[22%]">
+                    <h2 class="text-lg font-bold mb-5 pb-2 border-b-3 border-redArmy text-white text-shadow flex items-center">
+                        <i class="fa fa-square-o mr-2"></i> 卡牌主题
+                    </h2>
+                    <ul class="bg-gradient-to-b from-[#2c2c54] to-[#1e1e3f] p-5 rounded-lg border border-[#414168] shadow-lg mb-6">
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] flex items-center transition-all hover:scale-103 hover:pl-2">
+                            <span class="w-6 h-6 bg-gradient-to-br from-redArmy to-[#ff7b7b] text-white text-center leading-6 rounded-md mr-3 text-xs shadow-sm flex items-center justify-center">
+                                <i class="fa fa-trophy"></i>
+                            </span>
+                            <a href="#" class="text-[#d1d1e9] text-sm hover:text-[#ff9e9e] transition-colors">抗日战争</a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] flex items-center transition-all hover:scale-103 hover:pl-2">
+                            <span class="w-6 h-6 bg-gradient-to-br from-redArmy to-[#ff7b7b] text-white text-center leading-6 rounded-md mr-3 text-xs shadow-sm flex items-center justify-center">
+                                <i class="fa fa-clock-o"></i>
+                            </span>
+                            <a href="#" class="text-[#d1d1e9] text-sm hover:text-[#ff9e9e] transition-colors">解放战争</a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] flex items-center transition-all hover:scale-103 hover:pl-2">
+                            <span class="w-6 h-6 bg-gradient-to-br from-redArmy to-[#ff7b7b] text-white text-center leading-6 rounded-md mr-3 text-xs shadow-sm flex items-center justify-center">
+                                <i class="fa fa-star"></i>
+                            </span>
+                            <a href="#" class="text-[#d1d1e9] text-sm hover:text-[#ff9e9e] transition-colors">抗美援朝</a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] flex items-center transition-all hover:scale-103 hover:pl-2">
+                            <span class="w-6 h-6 bg-gradient-to-br from-redArmy to-[#ff7b7b] text-white text-center leading-6 rounded-md mr-3 text-xs shadow-sm flex items-center justify-center">
+                                <i class="fa fa-building"></i>
+                            </span>
+                            <a href="#" class="text-[#d1d1e9] text-sm hover:text-[#ff9e9e] transition-colors">新中国建设</a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] flex items-center transition-all hover:scale-103 hover:pl-2">
+                            <span class="w-6 h-6 bg-gradient-to-br from-redArmy to-[#ff7b7b] text-white text-center leading-6 rounded-md mr-3 text-xs shadow-sm flex items-center justify-center">
+                                <i class="fa fa-ban"></i>
+                            </span>
+                            <a href="#" class="text-[#d1d1e9] text-sm hover:text-[#ff9e9e] transition-colors">战斗卡牌</a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] flex items-center transition-all hover:scale-103 hover:pl-2">
+                            <span class="w-6 h-6 bg-gradient-to-br from-redArmy to-[#ff7b7b] text-white text-center leading-6 rounded-md mr-3 text-xs shadow-sm flex items-center justify-center">
+                                <i class="fa fa-users"></i>
+                            </span>
+                            <a href="#" class="text-[#d1d1e9] text-sm hover:text-[#ff9e9e] transition-colors">动员卡牌</a>
+                        </li>
+                        <li class="mb-3 pb-3 border-b border-dashed border-[#414168] flex items-center transition-all hover:scale-103 hover:pl-2">
+                            <span class="w-6 h-6 bg-gradient-to-br from-redArmy to-[#ff7b7b] text-white text-center leading-6 rounded-md mr-3 text-xs shadow-sm flex items-center justify-center">
+                                <i class="fa fa-cogs"></i>
+                            </span>
+                            <a href="#" class="text-[#d1d1e9] text-sm hover:text-[#ff9e9e] transition-colors">生产卡牌</a>
+                        </li>
+                        <li class="flex items-center transition-all hover:scale-103 hover:pl-2">
+                            <span class="w-6 h-6 bg-gradient-to-br from-redArmy to-[#ff7b7b] text-white text-center leading-6 rounded-md mr-3 text-xs shadow-sm flex items-center justify-center">
+                                <i class="fa fa-bullhorn"></i>
+                            </span>
+                            <a href="#" class="text-[#d1d1e9] text-sm hover:text-[#ff9e9e] transition-colors">宣传卡牌</a>
+                        </li>
+                    </ul>
+                    
+                    <div class="bg-gradient-to-b from-[#2c2c54] to-[#1e1e3f] p-5 rounded-lg border border-[#414168] shadow-lg">
+                        <h3 class="mb-4 text-white text-base flex items-center">
+                        
+                        </h3>
+                        <img src="png/a.png" alt="稀有卡牌" class="w-full h-auto rounded-lg border-2 border-redArmy transition-all hover:scale-105 hover:shadow-lg">
+                    </div>
+                </aside>
+            </div>
+        </div>
+        
+        <!-- 页脚 -->
+        <footer class="bg-gradient-to-br from-[#161629] to-[#2c2c54] p-7 border-t-2 border-redArmy text-center">
+            <div class="footer-top flex flex-col md:flex-row justify-between items-center mb-5 pb-5 border-b border-[#414168]">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-redArmy to-[#ff7b7b] flex items-center justify-center shadow-lg mr-3">
+                        <i class="fa fa-gamepad text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white text-lg font-bold">喵述“六地”</h3>
+                        <p class="text-[#d1d1e9] text-xs">红色主题卡牌游戏库</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links mb-4 md:mb-0">
+                    <a href="#" class="text-[#d1d1e9] text-sm mx-3 hover:text-redArmy transition-colors">卡牌图鉴</a>
+                    <a href="#" class="text-[#d1d1e9] text-sm mx-3 hover:text-redArmy transition-colors">游戏下载</a>
+                    <a href="#" class="text-[#d1d1e9] text-sm mx-3 hover:text-redArmy transition-colors">玩家社区</a>
+                    <a href="#" class="text-[#d1d1e9] text-sm mx-3 hover:text-redArmy transition-colors">联系我们</a>
+                </div>
+                
+                <div class="social-icons flex gap-5">
+                    <a href="#" class="text-[#d1d1e9] text-xl w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gradient-to-br from-redArmy to-[#ff7b7b] hover:text-white transition-all hover:-translate-y-1 hover:shadow-lg">
+                        <i class="fa fa-weixin"></i>
+                    </a>
+                    <a href="#" class="text-[#d1d1e9] text-xl w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gradient-to-br from-redArmy to-[#ff7b7b] hover:text-white transition-all hover:-translate-y-1 hover:shadow-lg">
+                        <i class="fa fa-qq"></i>
+                    </a>
+                    <a href="#" class="text-[#d1d1e9] text-xl w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gradient-to-br from-redArmy to-[#ff7b7b] hover:text-white transition-all hover:-translate-y-1 hover:shadow-lg">
+                        <i class="fa fa-play-circle"></i>
+                    </a>
+                    <a href="#" class="text-[#d1d1e9] text-xl w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gradient-to-br from-redArmy to-[#ff7b7b] hover:text-white transition-all hover:-translate-y-1 hover:shadow-lg">
+                        <i class="fa fa-weibo"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom text-[#9494b8] text-xs">
+                <p>© 喵述“六地” 红色主题卡牌游戏 版权所有 | 辽ICP备XXXXXXXX号</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

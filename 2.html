@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喵述“六地” 卡牌库</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标 4.7.0 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // 5大战争阵营专属配色
+                        redArmy: '#D9251D',    // 红军（红）
+                        japanArmy: '#2D3436',  // 日军（黑）
+                        usaArmy: '#0984E3',    // 美军（蓝）
+                        koreaArmy: '#00B894',  // 朝鲜军（绿）
+                        kmtArmy: '#FDCB6E',    // 国民党
+                        eventCard: '#636E72',  // 备用（已不再使用）
+                    },
+                    fontFamily: {
+                        game: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* 卡牌固定尺寸 + 样式 */
+            .card-box {
+                width: 163px;
+                height: 222px;
+                @apply rounded-lg shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl cursor-pointer flex flex-col justify-center p-2 bg-white border-2;
+            }
+            /* 卡牌图片无白边样式：填充容器、保持比例、无变形 */
+            .card-img {
+                @apply w-full h-full object-cover rounded-lg shadow-md;
+            }
+            /* 分类标签样式 */
+            .tab-active {
+                @apply bg-gray-800 text-white border-b-2 border-white;
+            }
+            /* 全局滚动条美化 */
+            .custom-scroll::-webkit-scrollbar {
+                height: 6px;
+            }
+            .custom-scroll::-webkit-scrollbar-thumb {
+                @apply bg-gray-400 rounded-full;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-game min-h-screen">
+    <!-- 导航栏 -->
+    <header class="bg-gray-900 text-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-book fa-2x"></i>
+                <h1 class="text-xl md:text-2xl font-bold">喵述“六地”</h1>
+            </div>
+            <nav class="hidden md:flex gap-6">
+                <a href="index.html" class="hover:text-redArmy transition-colors">首页</a>
+                <a href="2.html" class="hover:text-redArmy transition-colors">卡牌库</a>
+                <a href="3.html" class="hover:text-redArmy transition-colors">卡组阵营</a>
+                <a href="4.html" class="hover:text-redArmy transition-colors">注册</a>
+            </nav>
+            <button class="md:hidden text-xl"><i class="fa fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section id="home" class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">喵述“六地” · 战争策略卡牌</h2>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+                5大阵营争锋，48张特色卡牌，重现历史战役！
+                <br>包含：4张史诗传说牌 · 40张事件牌 · 4张行动牌
+            </p>
+        </div>
+    </section>
+
+    <!-- 5大阵营板块 -->
+    <section id="camp" class="py-16 container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">五大阵营</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            <!-- 红军 -->
+            <div class="bg-redArmy/10 border-2 border-redArmy rounded-xl p-6 text-center">
+                <i class="fa fa-flag text-4xl text-redArmy mb-3"></i>
+                <h3 class="text-xl font-bold">红军</h3>
+                <p class="text-sm mt-2">浴血奋战，保家卫国</p>
+            </div>
+            <!-- 日军 -->
+            <div class="bg-japanArmy/10 border-2 border-japanArmy rounded-xl p-6 text-center">
+                <i class="fa fa-shield text-4xl text-japanArmy mb-3"></i>
+                <h3 class="text-xl font-bold">日军</h3>
+                <p class="text-sm mt-2">精锐部队，铁蹄肆虐</p>
+            </div>
+            <!-- 美军 -->
+            <div class="bg-usaArmy/10 border-2 border-usaArmy rounded-xl p-6 text-center">
+                <i class="fa fa-plane text-4xl text-usaArmy mb-3"></i>
+                <h3 class="text-xl font-bold">美军</h3>
+                <p class="text-sm mt-2">火力压制，空中支援</p>
+            </div>
+            <!-- 朝鲜军 -->
+            <div class="bg-koreaArmy/10 border-2 border-koreaArmy rounded-xl p-6 text-center">
+                <i class="fa fa-bomb text-4xl text-koreaArmy mb-3"></i>
+                <h3 class="text-xl font-bold">朝鲜军</h3>
+                <p class="text-sm mt-2">坚守阵地，协同作战</p>
+            </div>
+            <!-- 国民党 -->
+            <div class="bg-kmtArmy/10 border-2 border-kmtArmy rounded-xl p-6 text-center">
+                <i class="fa fa-star text-4xl text-kmtArmy mb-3"></i>
+                <h3 class="text-xl font-bold">国民党</h3>
+                <p class="text-sm mt-2">正规编制，阵地防御</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 卡牌展示核心板块 -->
+    <section id="cards" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">卡牌图鉴</h2>
+            <p class="text-center text-gray-600 mb-8">共计48张卡牌</p>
+
+            <!-- 标签页切换 -->
+            <div class="flex justify-center gap-2 mb-10">
+                <button id="tab-epic" class="tab-btn tab-active px-6 py-3 rounded-t-lg">史诗牌 (4)</button>
+                <button id="tab-event" class="tab-btn px-6 py-3 rounded-t-lg">事件牌 (40)</button>
+                <button id="tab-action" class="tab-btn px-6 py-3 rounded-t-lg">行动牌 (4)</button>
+            </div>
+
+            <!-- 卡牌容器 -->
+            <div class="card-container">
+                <!-- 1. 史诗牌 (4张) -->
+                <div id="epic" class="card-content flex flex-wrap gap-4 justify-center custom-scroll pb-4">
+                    <!-- 史诗1 红军 -->
+                    <div class="card-box border-redArmy">
+                        <img src="png/45.png" alt="抗美援朝" class="card-img">
+                    </div>
+                    <!-- 史诗2 日军 -->
+                    <div class="card-box border-japanArmy">
+                        <img src="png/46.png" alt="解放战争" class="card-img">
+                    </div>
+                    <!-- 史诗3 美军 -->
+                    <div class="card-box border-usaArmy">
+                        <img src="png/47.png" alt="抗日战争" class="card-img">
+                    </div>
+                    <!-- 史诗4 朝鲜军+国民党通用 -->
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/48.png" alt="新中国建设" class="card-img">
+                    </div>
+                </div>
+
+                <!-- 2. 行动牌 (4张) -->
+                <div id="action" class="card-content hidden flex flex-wrap gap-4 justify-center custom-scroll pb-4">
+                    <div class="card-box border-redArmy">
+                        <img src="png/1.png" alt="动员" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/2.png" alt="宣传" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/3.png" alt="生产" class="card-img">
+                    </div>
+                    <div class="card-box border-kmtArmy">
+                        <img src="png/4.png" alt="" class="card-img">
+                    </div>
+                </div>
+
+                <!-- 3. 事件牌 (40张) - 8行5列 + 每10张一组边框色 -->
+                <div id="event" class="card-content hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 justify-items-center custom-scroll pb-4">
+                    <!-- 第1组（红边框：1-10张） -->
+                    <div class="card-box border-redArmy">
+                        <img src="png/5.png" alt="长征" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/6.png" alt="会师" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/7.png" alt="游击战" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/8.png" alt="地道战" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/9.png" alt="伏击" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/10.png" alt="突围" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/11.png" alt="补给" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/12.png" alt="反攻" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/13.png" alt="扫荡" class="card-img">
+                    </div>
+                    <div class="card-box border-redArmy">
+                        <img src="png/14.png" alt="围剿" class="card-img">
+                    </div>
+
+                    <!-- 第2组（黑边框：11-20张） -->
+                    <div class="card-box border-japanArmy">
+                        <img src="png/15.png" alt="占领" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/16.png" alt="突袭" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/17.png" alt="火力压制" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/18.png" alt="修筑工事" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/19.png" alt="增援" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/20.png" alt="溃败" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/21.png" alt="空袭" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/22.png" alt="登陆" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/23.png" alt="轰炸" class="card-img">
+                    </div>
+                    <div class="card-box border-japanArmy">
+                        <img src="png/24.png" alt="封锁" class="card-img">
+                    </div>
+
+                    <!-- 第3组（蓝边框：21-30张） -->
+                    <div class="card-box border-usaArmy">
+                        <img src="png/25.png" alt="空降" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/26.png" alt="后勤" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/27.png" alt="撤退" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/28.png" alt="对峙" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/29.png" alt="守卫" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/30.png" alt="协同" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/31.png" alt="阻击" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/32.png" alt="坑道战" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/33.png" alt="冲锋" class="card-img">
+                    </div>
+                    <div class="card-box border-usaArmy">
+                        <img src="png/34.png" alt="补给线" class="card-img">
+                    </div>
+
+                    <!-- 第4组（绿边框：31-40张） -->
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/35.png" alt="反攻" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/36.png" alt="胜利" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/37.png" alt="会战" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/38.png" alt="防御" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/39.png" alt="整编" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/40.png" alt="后勤" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/41.png" alt="对峙" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/42.png" alt="溃败" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/43.png" alt="投降" class="card-img">
+                    </div>
+                    <div class="card-box border-koreaArmy">
+                        <img src="png/44.png" alt="起义" class="card-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于板块 -->
+    <section id="about" class="py-16 container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-6">关于游戏</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">
+            《喵述“六地”》是一款红色历史战争策略卡牌游戏，拥有5大阵营、48张专属卡牌，所有卡牌标准尺寸163×222px。
+            <br>玩家可以搭配不同阵营的史诗牌、事件牌、行动牌，组建专属卡组，重现历史战役！
+        </p>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-6 text-center">
+        <p>© 2025 喵述“六地” - 战争卡牌游戏 版权所有</p>
+    </footer>
+
+    <!-- 标签页切换JS -->
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.card-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 移除所有激活状态
+                tabs.forEach(t => t.classList.remove('tab-active'));
+                contents.forEach(c => c.classList.add('hidden'));
+                // 激活当前标签
+                tab.classList.add('tab-active');
+                const target = tab.id.replace('tab-', '');
+                document.getElementById(target).classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
